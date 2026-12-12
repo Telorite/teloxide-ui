@@ -1,27 +1,26 @@
-<div align="center">
+# teloxide-ui
 
-# `teloxide-ui`
+**Declarative, server-driven Telegram bot UI in Rust.** A separate library on
+top of teloxide: it renders typed state into messages, inline surfaces and
+ephemeral surfaces.
 
-**Declarative, server-driven UI for Telegram bots in Rust.**
+[Telorite](https://github.com/Telorite) · [CI](https://github.com/Telorite/teloxide-ui/actions/workflows/ci.yml) · [Roadmap](docs/ROADMAP.md) · [MIT](LICENSE)
 
-Built on [`teloxide`](https://github.com/teloxide/teloxide) and designed around
-Telegram Rich Messages, callback actions, ephemeral surfaces, and deterministic
-server-side state.
+**Status:** experimental, Git-only. The manifest declares Rust 1.88 and no
+default features. Bot API 10.3 is the baseline for the Rich Messages APIs
+used here, not a claim about wider Bot API coverage.
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Rust](https://img.shields.io/badge/Rust-1.88%2B-orange.svg)
-![Telegram Bot API](https://img.shields.io/badge/Telegram%20Bot%20API-10.3-2CA5E0.svg)
-![Status](https://img.shields.io/badge/status-experimental-yellow.svg)
+## Getting started
 
-</div>
+```toml
+[dependencies]
+teloxide-ui = { git = "https://github.com/Telorite/teloxide-ui", rev = "e79b9ad190b2f6c9e9c6788b37d74cfb14309dcf" }
+```
 
-> [!WARNING]
->
-> This repository is an early design and implementation workspace. Public APIs
-> are intentionally unstable until the core state/action/render invariants have
-> been proven by real applications.
+If application code exchanges types from the teloxide dependency, keep that
+dependency on the same Git source and revision used by this package.
 
-## What is this?
+## How it works
 
 `teloxide-ui` is a **separate crate built on top of teloxide**. It is not a
 teloxide subsystem and it does not attempt to turn teloxide itself into a UI
@@ -193,7 +192,9 @@ State transitions may request effects in addition to re-rendering, for example:
 
 Effects are explicit. `view()` stays pure.
 
-## Intended API shape
+## Design sketch
+
+The following sketch illustrates the design; it is not a compilable API example.
 
 The exact API is not stable yet. The target ergonomics are roughly:
 
@@ -447,7 +448,8 @@ Implemented MVP:
 
 - semantic `Ui` AST;
 - message, inline, and ephemeral surface addressing;
-- opaque, versioned callback registry with actor/TTL/stale validation;
+- opaque, versioned callback registry with TTL and stale-revision checks,
+  plus opt-in actor locking (the default actor policy is `Any`);
 - `ViewId` and monotonic `Revision` values;
 - optimistic-concurrency in-memory store;
 - Rich Message renderer;
